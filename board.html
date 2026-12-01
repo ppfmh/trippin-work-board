@@ -1703,7 +1703,12 @@ body.sh-full #proto > .sh-on{overflow-x:auto}
         else if (re) {
           var had = sc.classList.contains(o.reserve), st = sc.scrollTop;
           if (had) sc.classList.remove(o.reserve);
-          if (over() >= 1) { sc.classList.add(o.reserve); if (had && sc.scrollTop !== st) sc.scrollTop = st; }
+          var o0 = over();
+          if (o0 >= 1) {
+            sc.classList.add(o.reserve);
+            if (had) { if (sc.scrollTop !== st) sc.scrollTop = st; }
+            else if (document.activeElement === sc && st >= o0 - 1) sc.scrollTop = sc.scrollHeight;   /* 쓰는 중 처음 넘칠 때 끝을 보고 있었으면 끝 그대로 — 여백으로 줄이 다시 나뉘어도 커서 줄이 숨지 않게 (12.01 다시 검사) */
+          }
         }
       }
       var max = ok ? over() : 0;
