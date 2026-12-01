@@ -983,6 +983,8 @@ button.c-trip-bar__people:focus-visible{outline:var(--ds-spacing-border-width-md
 .s-addr-pin--p1{left:46%;top:20%}
 /* 「여행 날짜」 창 (12.01 #278–): 04 · 05 · 06 Trip bar 날짜 버튼 → 지금 화면 위 카드, 02 달력 그대로 · 없어지는 블록 묻기 · 교체 확인 */
 .s-date-view .c-plan-editor__body[hidden],.s-date-actions > .c-btn[hidden]{display:none}
+/* 02 · 날짜 창의 calendar 바탕 = Figma 02 calendar instance 처럼 color/bg/primary (디자인 시스템 카드는 main component 그대로 bg/secondary, 12.01 Figma와 맞춤) */
+.s02-editor .c-calendar,.s-date-view .c-calendar{background-color:var(--ds-color-bg-primary)}
 .c-plan-editor__body.s-date-ask{align-items:stretch;justify-content:flex-start}
 .s-date-msg{display:block;color:var(--ds-color-text-primary)}
 .s-date-rows{display:flex;flex-direction:column;gap:var(--ds-spacing-spacing-8)}
